@@ -1,0 +1,247 @@
+{
+  "events": [
+    {
+      "id": 3,
+      "title": "Inter-college Cricket",
+      "club": "Sports Club",
+      "category": "Sports",
+      "date": "2026-12-18",
+      "seats": 60,
+      "registered": 60
+    },
+    {
+      "id": 5,
+      "title": "Dance Competition",
+      "club": "Dance Club",
+      "category": "Cultural",
+      "date": "2026-12-22",
+      "seats": 150,
+      "registered": 90
+    },
+    {
+      "id": 6,
+      "title": "Web Dev Bootcamp",
+      "club": "Coding Club",
+      "category": "Tech",
+      "date": "2026-12-28",
+      "seats": 50,
+      "registered": 12
+    },
+    {
+      "id": 7,
+      "title": "Machine Learning Summit",
+      "club": "AI Club",
+      "category": "Tech",
+      "date": "2027-01-05",
+      "seats": 120,
+      "registered": 87
+    },
+    {
+      "id": 8,
+      "title": "Robotics Challenge",
+      "club": "Robotics Club",
+      "category": "Tech",
+      "date": "2027-01-08",
+      "seats": 80,
+      "registered": 65
+    },
+    {
+      "id": 9,
+      "title": "Startup Pitch Day",
+      "club": "E-Cell",
+      "category": "Entrepreneurship",
+      "date": "2027-01-10",
+      "seats": 100,
+      "registered": 43
+    },
+    {
+      "id": 10,
+      "title": "Photography Exhibition",
+      "club": "Photography Club",
+      "category": "Cultural",
+      "date": "2027-01-12",
+      "seats": 200,
+      "registered": 156
+    },
+    {
+      "id": 12,
+      "title": "Cybersecurity Workshop",
+      "club": "Cyber Security Club",
+      "category": "Tech",
+      "date": "2027-01-18",
+      "seats": 75,
+      "registered": 59
+    },
+    {
+      "id": 13,
+      "title": "Debate Championship",
+      "club": "Literary Society",
+      "category": "Academic",
+      "date": "2027-01-20",
+      "seats": 100,
+      "registered": 48
+    },
+    {
+      "id": 14,
+      "title": "Battle of Bands",
+      "club": "Music Society",
+      "category": "Cultural",
+      "date": "2027-01-22",
+      "seats": 250,
+      "registered": 198
+    },
+    {
+      "id": 15,
+      "title": "Data Science Bootcamp",
+      "club": "AI Club",
+      "category": "Tech",
+      "date": "2027-01-25",
+      "seats": 90,
+      "registered": 76
+    },
+    {
+      "id": 16,
+      "title": "Inter-college Football",
+      "club": "Sports Club",
+      "category": "Sports",
+      "date": "2027-01-28",
+      "seats": 120,
+      "registered": 120
+    },
+    {
+      "id": 17,
+      "title": "UI/UX Design Workshop",
+      "club": "Design Club",
+      "category": "Tech",
+      "date": "2027-02-02",
+      "seats": 60,
+      "registered": 28
+    },
+    {
+      "id": 18,
+      "title": "Business Innovation Summit",
+      "club": "E-Cell",
+      "category": "Entrepreneurship",
+      "date": "2027-02-05",
+      "seats": 150,
+      "registered": 112
+    },
+    {
+      "id": 19,
+      "title": "Open Mic Night",
+      "club": "Literary Society",
+      "category": "Cultural",
+      "date": "2027-02-08",
+      "seats": 100,
+      "registered": 67
+    },
+    {
+      "id": 20,
+      "title": "Cloud Computing Seminar",
+      "club": "Coding Club",
+      "category": "Tech",
+      "date": "2027-02-10",
+      "seats": 80,
+      "registered": 54
+    },
+    {
+      "id": 21,
+      "title": "Annual Art Festival",
+      "club": "Fine Arts Club",
+      "category": "Cultural",
+      "date": "2027-02-13",
+      "seats": 300,
+      "registered": 225
+    },
+    {
+      "id": 22,
+      "title": "Competitive Programming Contest",
+      "club": "Coding Club",
+      "category": "Tech",
+      "date": "2027-02-16",
+      "seats": 100,
+      "registered": 91
+    },
+    {
+      "id": 24,
+      "title": "Public Speaking Workshop",
+      "club": "Literary Society",
+      "category": "Academic",
+      "date": "2027-02-22",
+      "seats": 70,
+      "registered": 41
+    },
+    {
+      "id": 25,
+      "title": "Blockchain Development Workshop",
+      "club": "Blockchain Club",
+      "category": "Tech",
+      "date": "2027-02-25",
+      "seats": 85,
+      "registered": 62
+    },
+    {
+      "id": 26,
+      "title": "Entrepreneurship Bootcamp",
+      "club": "E-Cell",
+      "category": "Entrepreneurship",
+      "date": "2027-03-01",
+      "seats": 120,
+      "registered": 89
+    },
+    {
+      "id": 27,
+      "title": "Short Film Competition",
+      "club": "Film Society",
+      "category": "Cultural",
+      "date": "2027-03-04",
+      "seats": 180,
+      "registered": 134
+    },
+    {
+      "id": 28,
+      "title": "National Level Quiz Competition",
+      "club": "Literary Society",
+      "category": "Academic",
+      "date": "2027-03-07",
+      "seats": 100,
+      "registered": 73
+    },
+    {
+      "id": 29,
+      "title": "Internet of Things Hackathon",
+      "club": "Robotics Club",
+      "category": "Tech",
+      "date": "2027-03-10",
+      "seats": 90,
+      "registered": 45
+    },
+    {
+      "id": 30,
+      "title": "Inter-college Badminton Championship",
+      "club": "Sports Club",
+      "category": "Sports",
+      "date": "2027-03-15",
+      "seats": 80,
+      "registered": 58
+    },
+    {
+      "title": "thisEvent",
+      "club": "nightSleepers",
+      "category": "Cultural",
+      "date": "2026-11-03",
+      "seats": 10,
+      "registered": 0,
+      "id": 31
+    },
+    {
+      "title": "gg",
+      "club": "gg",
+      "category": "Tech",
+      "date": "2026-11-14",
+      "seats": 1200,
+      "registered": 0,
+      "id": 32
+    }
+  ]
+}
