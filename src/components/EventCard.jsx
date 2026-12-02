@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 
-export default function EventCard({ event, isRegistered, onToggle }) {
+export default function EventCard({ event, isRegistered, onToggle, onDelete, isDeleting }) {
   const seatsLeft = event.seats - event.registered;
   const categoryClass = event.category.toLowerCase();
 
@@ -20,6 +20,7 @@ export default function EventCard({ event, isRegistered, onToggle }) {
           <Link className='details-link' to={`/events/${event.id}`}>Details</Link>
           {onToggle ? (
             <button
+              type='button'
               className='button button-small'
               onClick={() => onToggle(event.id)}
               disabled={seatsLeft <= 0 && !isRegistered}
@@ -28,6 +29,17 @@ export default function EventCard({ event, isRegistered, onToggle }) {
             </button>
           ) : (
             <Link className='button button-small' to='/login'>Sign in</Link>
+          )}
+          {onDelete && (
+            <button
+              type='button'
+              className='button button-small button-danger'
+              onClick={() => onDelete(event.id)}
+              disabled={isDeleting}
+              aria-label={`Delete ${event.title}`}
+            >
+              {isDeleting ? 'Deleting…' : 'Delete'}
+            </button>
           )}
         </div>
       </div>

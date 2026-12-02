@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { getEvents, getMyRsvps, rsvpEvent, cancelRsvp } from '../api';
+import { getEvents, getMyRsvps, rsvpEvent, cancelRsvp, deleteEvent } from '../api';
 import { useAuth } from '../AuthContext';
 import EventCard from '../components/EventCard';
 import StatCard from '../components/StatCard';
@@ -22,6 +22,7 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [actionError, setActionError] = useState('');
+  const [deletingId, setDeletingId] = useState(null);
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
@@ -70,6 +71,23 @@ export default function Home() {
       await loadData();
     } catch (err) {
       setActionError(err.message);
+    }
+  }
+
+  async function removeEvent(id) {
+    const event = events.find((item) => item.id === id);
+    const title = event ? `"${event.title}"` : 'this event';
+    if (!window.confirm(`Delete ${title}? Its RSVPs will also be removed.`)) return;
+
+    setActionError('');
+    setDeletingId(id);
+    try {
+      await deleteEvent(id);
+      await loadData();
+    } catch (err) {
+      setActionError(err.message);
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -191,6 +209,8 @@ export default function Home() {
               event={e}
               isRegistered={myIds.includes(e.id)}
               onToggle={user ? toggleRegister : null}
+              onDelete={user && user.role === 'admin' ? removeEvent : null}
+              isDeleting={deletingId === e.id}
             />
           ))}
         </section>
