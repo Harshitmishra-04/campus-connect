@@ -89,9 +89,12 @@ export default function EventDetails() {
           <div className='details-actions'>
             <Link className='button button-secondary' to='/#events'>Browse more events</Link>
             {user && user.role === 'admin' && (
-              <button type='button' className='button button-danger' onClick={handleDelete}>
-                Delete event
-              </button>
+              <>
+                <Link className='button button-edit' to={`/events/${id}/edit`}>Edit event</Link>
+                <button type='button' className='button button-danger' onClick={handleDelete}>
+                  Delete event
+                </button>
+              </>
             )}
           </div>
         </div>

@@ -44,6 +44,7 @@ function sendJson(method, body) {
 export const getEvents = () => request('/events');
 export const getEvent = (id) => request(`/events/${id}`);
 export const createEvent = (event) => request('/events', sendJson('POST', event));
+export const updateEvent = (id, event) => request(`/events/${id}`, sendJson('PUT', event));
 export const deleteEvent = (id) => request(`/events/${id}`, { method: 'DELETE' });
 
 // rsvps

@@ -8,6 +8,7 @@ import { useAuth } from './AuthContext';
 // These pages are downloaded only when the user visits them
 const EventDetails = lazy(() => import('./pages/EventDetails'));
 const CreateEvent = lazy(() => import('./pages/CreateEvent'));
+const EditEvent = lazy(() => import('./pages/EditEvent'));
 const Login = lazy(() => import('./pages/Login'));
 const Register = lazy(() => import('./pages/Register'));
 const Predict = lazy(() => import('./pages/Predict'));
@@ -62,6 +63,14 @@ export default function App() {
             element={
               <ProtectedRoute role='admin'>
                 <CreateEvent />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path='/events/:id/edit'
+            element={
+              <ProtectedRoute role='admin'>
+                <EditEvent />
               </ProtectedRoute>
             }
           />

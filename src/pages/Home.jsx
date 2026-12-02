@@ -128,23 +128,38 @@ export default function Home() {
     <main className='container home-page'>
       <section className='hero'>
         <div className='hero-content'>
-          <span className='eyebrow'>Your campus, your community</span>
-          <h1>Make campus<br />life <span>happen.</span></h1>
+          <span className='eyebrow'>A calendar with a pulse</span>
+          <h1>Your next campus<br />story <span>starts here.</span></h1>
           <p className='hero-copy'>
-            Find the events, people, and moments that make your time on campus yours.
+            Find your people, try something new, and make the ordinary days count.
           </p>
           <a className='hero-button' href='#events'>
-            Explore events <span aria-hidden='true'>↓</span>
+            Find your next thing <span aria-hidden='true'>↗</span>
           </a>
         </div>
-        <aside className='hero-note' aria-label='Explore campus event categories'>
-          <p className='hero-note-label'>A little of everything</p>
-          <h2>Find your thing.</h2>
-          <p>From big ideas to good times, there’s always a reason to show up.</p>
+        <aside className='hero-note' aria-label='Campus event spotlight'>
+          <div className='hero-note-top'>
+            <span className='hero-note-label'>Campus spotlight</span>
+            <span className='hero-pulse' aria-hidden='true' />
+          </div>
+          <div className='hero-orbit' aria-hidden='true'>
+            <span className='hero-orbit-dot' />
+            <span className='hero-orbit-dot' />
+            <span className='hero-orbit-dot' />
+          </div>
+          <div className='hero-note-content'>
+            <span className='hero-ticket-number'>CC / YOUR CAMPUS</span>
+            <h2>Make a day<br />of it.</h2>
+            <p>Good things happen when you show up.</p>
+          </div>
           <div className='tag-row'>
             {categories.slice(1).map((item) => (
               <span className='hero-tag' key={item}>{item}</span>
             ))}
+          </div>
+          <div className='hero-note-bottom'>
+            <span aria-hidden='true'>+</span>
+            <span>Find a reason to get together</span>
           </div>
         </aside>
       </section>
@@ -209,6 +224,7 @@ export default function Home() {
               event={e}
               isRegistered={myIds.includes(e.id)}
               onToggle={user ? toggleRegister : null}
+              onEdit={user && user.role === 'admin' ? true : null}
               onDelete={user && user.role === 'admin' ? removeEvent : null}
               isDeleting={deletingId === e.id}
             />
