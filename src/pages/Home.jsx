@@ -6,25 +6,30 @@ import StatCard from '../components/StatCard';
 
 const categories = ['All', 'Tech', 'Cultural', 'Sports'];
 
+async function fetchHomeData(user) {
+  const eventList = await getEvents();
+  const mine = user ? await getMyRsvps() : [];
+  return {
+    events: eventList,
+    myIds: mine.map((event) => event.id),
+  };
+}
+
 export default function Home() {
   const { user } = useAuth();
   const [events, setEvents] = useState([]);
   const [myIds, setMyIds] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [actionError, setActionError] = useState('');
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('All');
 
   async function loadData() {
     try {
-      const eventList = await getEvents();
-      setEvents(eventList);
-      if (user) {
-        const mine = await getMyRsvps();
-        setMyIds(mine.map((e) => e.id));
-      } else {
-        setMyIds([]);
-      }
+      const data = await fetchHomeData(user);
+      setEvents(data.events);
+      setMyIds(data.myIds);
       setError('');
     } catch (err) {
       setError(err.message);
@@ -34,11 +39,28 @@ export default function Home() {
   }
 
   useEffect(() => {
-    loadData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    let active = true;
+    fetchHomeData(user)
+      .then((data) => {
+        if (!active) return;
+        setEvents(data.events);
+        setMyIds(data.myIds);
+        setError('');
+      })
+      .catch((err) => {
+        if (active) setError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
   }, [user]);
 
   async function toggleRegister(id) {
+    setActionError('');
     try {
       if (myIds.includes(id)) {
         await cancelRsvp(id);
@@ -47,8 +69,13 @@ export default function Home() {
       }
       await loadData();
     } catch (err) {
-      alert(err.message);
+      setActionError(err.message);
     }
+  }
+
+  async function retryLoading() {
+    setLoading(true);
+    await loadData();
   }
 
   const filtered = events.filter(
@@ -58,20 +85,51 @@ export default function Home() {
   );
 
   if (loading) {
-    return <main className='container'><p>Loading events...</p></main>;
+    return (
+      <main className='container'>
+        <div className='empty-state' role='status'>
+          <h2>Finding what’s happening...</h2>
+          <p className='muted'>Loading the latest events from your campus.</p>
+        </div>
+      </main>
+    );
   }
   if (error) {
     return (
       <main className='container'>
-        <p role='alert' className='error'>Could not load events: {error}</p>
+        <section className='empty-state'>
+          <h2>We couldn’t load events</h2>
+          <p role='alert' className='error'>Could not load events: {error}</p>
+          <button className='button' onClick={retryLoading}>Try again</button>
+        </section>
       </main>
     );
   }
 
   return (
-    <main className='container'>
-      <h1>CampusConnect</h1>
-      <p className='muted'>Discover and RSVP to campus events</p>
+    <main className='container home-page'>
+      <section className='hero'>
+        <div className='hero-content'>
+          <span className='eyebrow'>Your campus, your community</span>
+          <h1>Make campus<br />life <span>happen.</span></h1>
+          <p className='hero-copy'>
+            Find the events, people, and moments that make your time on campus yours.
+          </p>
+          <a className='hero-button' href='#events'>
+            Explore events <span aria-hidden='true'>↓</span>
+          </a>
+        </div>
+        <aside className='hero-note' aria-label='Explore campus event categories'>
+          <p className='hero-note-label'>A little of everything</p>
+          <h2>Find your thing.</h2>
+          <p>From big ideas to good times, there’s always a reason to show up.</p>
+          <div className='tag-row'>
+            {categories.slice(1).map((item) => (
+              <span className='hero-tag' key={item}>{item}</span>
+            ))}
+          </div>
+        </aside>
+      </section>
 
       <section className='stats'>
         <StatCard label='Total events' value={events.length} />
@@ -79,29 +137,52 @@ export default function Home() {
         <StatCard label='My RSVPs' value={myIds.length} />
       </section>
 
-      <section className='controls'>
-        <input
-          type='text'
-          placeholder='Search events...'
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          aria-label='Search events'
-        />
-        <div>
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={c === category ? 'chip active' : 'chip'}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
+      <section id='events' aria-labelledby='events-heading'>
+        <div className='section-heading'>
+          <div>
+            <span className='eyebrow'>The campus calendar</span>
+            <h2 id='events-heading'>Find your next thing</h2>
+            <p className='muted'>Good plans start with one event.</p>
+          </div>
+          <span className='event-count'>{filtered.length} {filtered.length === 1 ? 'event' : 'events'}</span>
         </div>
-      </section>
+
+        <div className='controls'>
+          <label className='search-wrap'>
+            <svg className='search-icon' aria-hidden='true' viewBox='0 0 24 24' width='18' height='18'>
+              <circle cx='10.8' cy='10.8' r='6.3' fill='none' stroke='currentColor' strokeWidth='1.8' />
+              <path d='m15.5 15.5 4 4' fill='none' stroke='currentColor' strokeWidth='1.8' strokeLinecap='round' />
+            </svg>
+            <input
+              type='search'
+              placeholder='Search events...'
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              aria-label='Search events'
+            />
+          </label>
+          <div className='category-list' aria-label='Filter events by category'>
+            {categories.map((item) => (
+              <button
+                type='button'
+                key={item}
+                className={item === category ? 'chip active' : 'chip'}
+                aria-pressed={item === category}
+                onClick={() => setCategory(item)}
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {actionError && <p role='alert' className='error'>{actionError}</p>}
 
       {filtered.length === 0 ? (
-        <p>No events found.</p>
+          <div className='empty-state'>
+            <h3>No events found</h3>
+            <p className='muted'>Try another search or choose a different category.</p>
+          </div>
       ) : (
         <section className='grid'>
           {filtered.map((e) => (
@@ -114,6 +195,7 @@ export default function Home() {
           ))}
         </section>
       )}
+      </section>
     </main>
   );
 }

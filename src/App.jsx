@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Routes, Route, Link } from 'react-router-dom';
+import { Routes, Route, Link, NavLink } from 'react-router-dom';
 import Home from './pages/Home';
 import ProtectedRoute from './components/ProtectedRoute';
 import { useAuth } from './AuthContext';
@@ -17,22 +17,41 @@ export default function App() {
 
   return (
     <>
-      <nav className='nav'>
-        <Link to='/'>Home</Link>
-        <Link to="/predict">Placement Predictor</Link>
-        {user && user.role === 'admin' && <Link to='/create'>Create Event</Link>}
-        <span className='spacer' />
+      <nav className='nav' aria-label='Main navigation'>
+        <Link className='brand' to='/' aria-label='CampusConnect home'>
+          <span className='brand-mark' aria-hidden='true'>CC</span>
+          <span className='brand-name'>Campus<span>Connect</span></span>
+        </Link>
+        <div className='nav-links'>
+          <NavLink to='/' end className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Discover
+          </NavLink>
+          <NavLink to='/predict' className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+            Placement predictor
+          </NavLink>
+          {user && user.role === 'admin' && (
+            <NavLink to='/create' className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              Create event
+            </NavLink>
+          )}
+        </div>
+        <div className='nav-actions'>
         {user ? (
           <>
-            <span>Hi, {user.name} ({user.role})</span>
+            <span className='user-greeting'>Hi, {user.name}</span>
             <button className='link-button' onClick={logout}>Logout</button>
           </>
         ) : (
           <>
-            <Link to='/login'>Login</Link>
-            <Link to='/register'>Register</Link>
+            <NavLink to='/login' className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}>
+              Login
+            </NavLink>
+            <NavLink to='/register' className={({ isActive }) => `nav-link nav-cta${isActive ? ' active' : ''}`}>
+              Join campus
+            </NavLink>
           </>
         )}
+        </div>
       </nav>
       <Suspense fallback={<main className='container'><p>Loading page...</p></main>}>
         <Routes>
@@ -52,6 +71,10 @@ export default function App() {
           <Route path='*' element={<main className='container'><p>Page not found</p></main>} />
         </Routes>
       </Suspense>
+      <footer className='site-footer'>
+        <span><strong>CampusConnect</strong> · Your campus, connected.</span>
+        <span>Discover. Meet. Take part.</span>
+      </footer>
     </>
   );
 }
